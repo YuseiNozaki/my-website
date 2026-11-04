@@ -797,16 +797,60 @@ h2.section-label { font-weight: 400; }
 .philosophy-intro { padding-bottom: 8px; }
 .philosophy-illustration { margin: 0 0 32px; }
 .philosophy-illustration img { width: 100%; height: auto; }
-.philosophy-body .philosophy-subtitle { font-size: 1rem; }
 .philosophy-section {
-  margin-top: 44px;
-  padding-top: 36px;
+  margin-top: 32px;
+  padding-top: 28px;
   border-top: 1px solid var(--border);
 }
-.philosophy-section h2 {
+.philosophy-summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+.philosophy-summary::-webkit-details-marker { display: none; }
+.philosophy-summary::marker { content: ''; }
+.philosophy-summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+.philosophy-summary h2 {
+  position: relative;
+  margin: 0;
+  padding-right: 40px;
+}
+.philosophy-title {
+  display: block;
   padding-left: 16px;
   border-left: 2px solid var(--green-mid);
 }
+.philosophy-summary:hover .philosophy-title { color: var(--green-mid); }
+.philosophy-subtitle {
+  display: block;
+  margin-top: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 2.1;
+  letter-spacing: normal;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.philosophy-summary h2::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid var(--green);
+  border-bottom: 1.5px solid var(--green);
+  transform: rotate(45deg);
+}
+.philosophy-section[open] .philosophy-summary h2::after {
+  top: 15px;
+  transform: rotate(225deg);
+}
+.philosophy-content { padding-top: 24px; }
 
 /* Respect the visitor's motion preference without hiding content. */
 @media (prefers-reduced-motion: reduce) {
